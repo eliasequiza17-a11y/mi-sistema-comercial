@@ -1,0 +1,18 @@
+/* Estilos del módulo Seguimiento: se suma al styles.css actual */
+.followup-summary{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:12px;margin:22px 0}
+.summary-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.summary-card span{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}
+.summary-card strong{font:800 24px Manrope;color:var(--primary)}
+.followup-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 14px}
+.followup-tabs .button{font-size:11px;padding:9px 11px}
+.task-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer}
+.task-card:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.task-card h3{font:700 14px Manrope;margin:0 0 5px}
+.task-card p{font-size:11px;color:var(--muted);margin:0 0 12px}
+.task-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.task-card-bottom{border-top:1px solid #eff1f4;padding-top:11px;margin-top:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#77818e}
+.task-result{white-space:normal;min-width:180px;max-width:320px;color:#657080}
+.type-select-row{display:flex;gap:8px;align-items:center}
+.type-select-row select{flex:1;min-width:0}
+@media(max-width:900px){.followup-summary{grid-template-columns:repeat(2,minmax(120px,1fr))}}
+@media(max-width:650px){.followup-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.followup-tabs{gap:6px}.followup-tabs .button{flex:1}}

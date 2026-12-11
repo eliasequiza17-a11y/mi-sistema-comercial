@@ -1,0 +1,20 @@
+
+{
+  "name": "Mi Sistema Comercial",
+  "short_name": "Mi Sistema",
+  "description": "Gestión personal de contactos y seguimiento comercial",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111820",
+  "theme_color": "#111820",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi sistema comercial | Contactos y seguimiento</title>
+  <link rel="stylesheet" href="styles.css">
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111820">
+
+  <link rel="stylesheet" href="seguimiento.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">MC</div><div><strong>Mi sistema</strong><small>Gestión comercial</small></div></div>
+      <nav>
+        <a class="nav-item active" href="#" id="navContacts"><span>▦</span> Contactos</a>
+        <a class="nav-item" href="#" id="navFollowup"><span>◷</span> Seguimiento</a>
+        <a class="nav-item" href="#" id="navArchived"><span>▤</span> Archivados</a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Datos guardados en este navegador</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumb" id="breadcrumb">Contactos</div><div class="top-actions"><button class="icon-button" id="globalSearchFocus" title="Buscar">⌕</button><div class="avatar">U</div></div></header>
+      <section id="homeScreen" class="screen">
+        <div class="page-heading"><div><p class="eyebrow">GESTIÓN DE PROSPECTOS</p><h1>Contactos</h1><p class="muted">Organizá tus contactos según cómo llegaron a vos.</p></div><button class="button primary" id="addSourceBtn">＋ Agregar fuente</button></div>
+        <div class="search-wrap"><span>⌕</span><input id="globalSearch" type="search" placeholder="Buscar por nombre o teléfono en todos tus contactos..."><span class="search-hint">Búsqueda general</span></div>
+        <div id="searchResults" class="search-results hidden"></div><div class="section-label">FUENTES DE CONTACTO</div><div id="sourcesGrid" class="sources-grid"></div>
+      </section>
+      <section id="listScreen" class="screen hidden">
+        <div class="page-heading compact"><div><button class="back-link" id="backHome">← Contactos</button><p class="eyebrow" id="listEyebrow">FUENTE</p><h1 id="listTitle">Contactos</h1><p class="muted" id="listSubtitle"></p></div><button class="button primary" id="addContactBtn">＋ Agregar contacto</button></div>
+        <div class="toolbar"><div class="toolbar-search"><span>⌕</span><input id="listSearch" type="search" placeholder="Buscar en esta lista..."></div><div class="toolbar-actions"><button class="button subtle active" id="tableViewBtn">▤ Tabla</button><button class="button subtle" id="cardViewBtn">▦ Tarjetas</button></div></div>
+        <div id="contactsTable" class="table-wrap"></div><div id="contactsCards" class="cards-grid hidden"></div>
+        <div id="emptyList" class="empty-state hidden"><div class="empty-icon">＋</div><h3>Todavía no hay contactos</h3><p>Agregá el primero para empezar a organizar esta fuente.</p><button class="button primary" id="emptyAddBtn">Agregar contacto</button></div>
+      </section>
+      <section id="profileScreen" class="screen hidden"><div class="profile-top"><button class="back-link" id="backToList">← Volver</button><div class="profile-actions"><button class="button subtle" id="editContactBtn">Editar</button><button class="button subtle" id="archiveContactBtn">Archivar</button><button class="button danger-ghost" id="deleteContactBtn">Eliminar</button></div></div><div id="profileContent"></div></section>
+      <section id="archivedScreen" class="screen hidden"><div class="page-heading compact"><div><button class="back-link" id="archivedBack">← Contactos</button><p class="eyebrow">REGISTROS CONSERVADOS</p><h1>Contactos archivados</h1><p class="muted">Podés consultar y restaurar contactos cuando lo necesites.</p></div></div><div id="archivedList" class="cards-grid"></div></section>
+      <section id="followupScreen" class="screen hidden">
+        <div class="page-heading"><div><p class="eyebrow">ORGANIZACIÓN DIARIA</p><h1>Seguimiento</h1><p class="muted">Organizá tus actividades y próximos pasos comerciales.</p></div><button class="button primary" id="newTaskBtn">＋ Nueva actividad</button></div>
+        <div id="followupSummary" class="followup-summary"></div>
+        <div class="followup-tabs" id="followupTabs">
+          <button class="button subtle active" data-task-view="today">Llamar hoy</button><button class="button subtle" data-task-view="overdue">Atrasados</button><button class="button subtle" data-task-view="upcoming">Próximos llamados</button><button class="button subtle" data-task-view="messages">Mensajes pendientes</button><button class="button subtle" data-task-view="demos">Demostraciones</button><button class="button subtle" data-task-view="all">Todas las actividades</button><button class="button subtle" data-task-view="history">Historial</button>
+        </div>
+        <div class="toolbar"><div class="toolbar-search"><span>⌕</span><input id="taskSearch" type="search" placeholder="Buscar por contacto o actividad..."></div><div class="toolbar-actions"><button class="button subtle active" id="taskTableBtn">▤ Tabla</button><button class="button subtle" id="taskCardsBtn">▦ Tarjetas</button></div></div>
+        <div id="tasksTable" class="table-wrap"></div><div id="tasksCards" class="cards-grid hidden"></div>
+        <div id="tasksEmpty" class="empty-state hidden"><div class="empty-icon">✓</div><h3>No hay actividades para mostrar</h3><p>Cuando programes actividades, aparecerán acá.</p><button class="button primary" id="emptyTaskBtn">＋ Crear actividad</button></div>
+      </section>
+    </main>
+  </div>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true"><div class="modal-header"><div><p class="eyebrow" id="modalEyebrow">CONTACTOS</p><h2 id="modalTitle">Agregar contacto</h2></div><button class="icon-button" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+<script src="seguimiento.js"></script>
+<script src="cloud-sync.js"></script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js")
+        .then(() => console.log("Aplicación preparada para instalar"))
+        .catch(error => console.error("Error del service worker:", error));
+    });
+  }
+</script>
+
+</body>
+</html>
